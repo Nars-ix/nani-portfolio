@@ -128,17 +128,20 @@ export function MotionShowcaseSection({
   return (
     <section
       id="motion"
-      className="relative bg-[#F5F5F5] studio-grid-light px-5 py-24 text-[#080808] md:px-10 md:py-32"
+      className="relative overflow-x-clip bg-[#F5F5F5] studio-grid-light px-5 py-24 text-[#080808] md:px-10 md:py-32"
     >
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
         <div className="mb-14 flex flex-col justify-between gap-6 border-b border-black/15 pb-8 md:flex-row md:items-end">
-          <div>
+          <div className="min-w-0">
             <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.2em] text-black/70">
               <Film className="h-3.5 w-3.5" />
               <span>Motion Design &amp; Montage</span>
             </div>
-            <h2 className="font-display text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl md:text-6xl">
+            <h2
+              style={{ fontSize: 'clamp(1.85rem, 6.2vw, 3.75rem)' }}
+              className="font-display leading-[1.04] font-extrabold tracking-[-0.03em] break-words"
+            >
               VIDÉOS EN MOUVEMENT
             </h2>
           </div>

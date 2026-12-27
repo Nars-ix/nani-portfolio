@@ -63,12 +63,8 @@ export function usePortfolioData() {
   const [loading, setLoading] = useState<boolean>(Boolean(supabase));
 
   const fetchAll = useCallback(async () => {
-    if (!supabase) {
-      setLoading(false);
-      return;
-    }
+    if (!supabase) return;
 
-    setLoading(true);
     try {
       const [projectsRes, logosRes] = await Promise.all([
         supabase
@@ -136,7 +132,14 @@ export function usePortfolioData() {
   }, []);
 
   useEffect(() => {
-    void fetchAll();
+    let active = true;
+    if (!supabase) return;
+    Promise.resolve().then(() => {
+      if (active) void fetchAll();
+    });
+    return () => {
+      active = false;
+    };
   }, [fetchAll]);
 
   return { projects, logos, loading, refresh: fetchAll };

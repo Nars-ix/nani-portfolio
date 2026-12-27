@@ -5,7 +5,7 @@ export function AboutSection() {
   return (
     <section
       id="apropos"
-      className="relative border-t border-black/10 bg-[#F5F5F5] studio-grid-light px-5 py-24 text-[#080808] md:px-10 md:py-32"
+      className="relative overflow-x-clip border-t border-black/10 bg-[#F5F5F5] studio-grid-light px-5 py-24 text-[#080808] md:px-10 md:py-32"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
         {/* Left Div: Clean Cropped Portrait */}

@@ -88,7 +88,7 @@ export function App() {
   const showLogos = logos.length >= 2;
 
   return (
-    <div className="relative min-h-screen bg-[#080808] text-[#F5F5F5]">
+    <div className="relative min-h-screen w-full overflow-x-clip bg-[#080808] text-[#F5F5F5]">
       <Navbar showLogos={showLogos} />
 
       <main>
@@ -111,6 +111,7 @@ export function App() {
       <ContactFooter />
 
       <ProjectModal
+        key={selectedProject?.id ?? 'closed'}
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
       />

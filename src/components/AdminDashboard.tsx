@@ -21,6 +21,7 @@ interface AdminDashboardProps {
 }
 
 const TOOLS: ('Ps' | 'Ai' | 'Ae' | 'Pr')[] = ['Ps', 'Ai', 'Ae', 'Pr'];
+const CURRENT_YEAR = String(new Date().getFullYear());
 
 function slugify(input: string) {
   return (
@@ -54,7 +55,7 @@ export function AdminDashboard({
   onClose,
 }: AdminDashboardProps) {
   const [sessionEmail, setSessionEmail] = useState<string | null>(null);
-  const [authChecking, setAuthChecking] = useState(true);
+  const [authChecking, setAuthChecking] = useState(Boolean(supabase));
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('login');
   const [email, setEmail] = useState(ADMIN_EMAIL);
   const [password, setPassword] = useState('');
@@ -70,7 +71,7 @@ export function AdminDashboard({
   const [pTitle, setPTitle] = useState('');
   const [pSubtitle, setPSubtitle] = useState('');
   const [pClient, setPClient] = useState('');
-  const [pYear, setPYear] = useState(String(new Date().getFullYear()));
+  const [pYear, setPYear] = useState(CURRENT_YEAR);
   const [pCategory, setPCategory] = useState<ProjectCategory>('affiches');
   const [pTools, setPTools] = useState<('Ps' | 'Ai' | 'Ae' | 'Pr')[]>(['Ps', 'Ai']);
   const [pTheme, setPTheme] = useState<'dark' | 'light'>('dark');
@@ -82,16 +83,13 @@ export function AdminDashboard({
   const [lName, setLName] = useState('');
   const [lClient, setLClient] = useState('');
   const [lSector, setLSector] = useState('');
-  const [lYear, setLYear] = useState(String(new Date().getFullYear()));
+  const [lYear, setLYear] = useState(CURRENT_YEAR);
   const [lDescription, setLDescription] = useState('');
   const [lFileDark, setLFileDark] = useState<File | null>(null);
   const [lFileLight, setLFileLight] = useState<File | null>(null);
 
   useEffect(() => {
-    if (!supabase) {
-      setAuthChecking(false);
-      return;
-    }
+    if (!supabase) return;
     supabase.auth.getSession().then(({ data }) => {
       setSessionEmail(data.session?.user?.email ?? null);
       setAuthChecking(false);

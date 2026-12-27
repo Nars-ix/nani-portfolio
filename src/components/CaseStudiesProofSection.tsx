@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { CheckCircle2, Quote } from 'lucide-react';
-import { CLIENT_BRANDS, ClientLogoMark } from '../data/clients';
+import { CLIENT_BRANDS } from '../data/clients';
+import { ClientLogoMark } from './ClientLogoMark';
 import LogoCloudSwap, { type LogoEntry } from './ui/logo-clouds';
 
 const METHOD_STEPS = [
@@ -83,7 +84,7 @@ export function CaseStudiesProofSection() {
   return (
     <section
       id="methode"
-      className="relative border-t border-white/10 bg-[#080808] px-5 py-24 text-white md:px-10 md:py-32"
+      className="relative overflow-x-clip border-t border-white/10 bg-[#080808] px-5 py-24 text-white md:px-10 md:py-32"
     >
       <div className="mx-auto max-w-7xl">
         {/* 21st.dev Animated Logo Cloud Swap */}
@@ -98,11 +99,14 @@ export function CaseStudiesProofSection() {
 
         {/* Unified Method & General Results Panel */}
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
+          <div className="min-w-0">
             <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-white/70">
               Approche Studio
             </p>
-            <h2 className="font-display text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl md:text-6xl">
+            <h2
+              style={{ fontSize: 'clamp(1.85rem, 6.2vw, 3.75rem)' }}
+              className="font-display leading-[1.04] font-extrabold tracking-[-0.03em] break-words"
+            >
               MÉTHODE &amp; RÉSULTATS
             </h2>
           </div>

@@ -1,19 +1,15 @@
 @import "tailwindcss";
 
-/* 
+/*
  * UNIGEO FONT SETUP
- * Place your Unigeo font files (.woff2 or .ttf) into public/fonts/
- * and the entire portfolio will automatically render in Unigeo.
- * Until then, Space Grotesk & Syne provide a sharp geometric fallback.
+ * Uses locally installed Unigeo if present on the device.
+ * Once you add your licensed Unigeo webfont files (.woff2) into public/fonts/,
+ * uncomment the url(...) lines below to serve them for all visitors.
  */
 @font-face {
   font-family: "Unigeo";
-  src:
-    local("Unigeo64"),
-    local("Unigeo 64"),
-    local("Unigeo"),
-    url("/fonts/Unigeo64-Regular.woff2") format("woff2"),
-    url("/fonts/Unigeo64-Regular.ttf") format("truetype");
+  src: local("Unigeo64"), local("Unigeo 64"), local("Unigeo");
+  /* url("/fonts/Unigeo64-Regular.woff2") format("woff2"); */
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -21,23 +17,8 @@
 
 @font-face {
   font-family: "Unigeo";
-  src:
-    local("Unigeo64 Medium"),
-    local("Unigeo Medium"),
-    url("/fonts/Unigeo64-Medium.woff2") format("woff2"),
-    url("/fonts/Unigeo64-Medium.ttf") format("truetype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Unigeo";
-  src:
-    local("Unigeo64 Bold"),
-    local("Unigeo Bold"),
-    url("/fonts/Unigeo64-Bold.woff2") format("woff2"),
-    url("/fonts/Unigeo64-Bold.ttf") format("truetype");
+  src: local("Unigeo64 Bold"), local("Unigeo Bold");
+  /* url("/fonts/Unigeo64-Bold.woff2") format("woff2"); */
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -45,11 +26,8 @@
 
 @font-face {
   font-family: "Unigeo";
-  src:
-    local("Unigeo64 Extrabold"),
-    local("Unigeo Extrabold"),
-    url("/fonts/Unigeo64-Extrabold.woff2") format("woff2"),
-    url("/fonts/Unigeo64-Extrabold.ttf") format("truetype");
+  src: local("Unigeo64 Extrabold"), local("Unigeo Extrabold");
+  /* url("/fonts/Unigeo64-Extrabold.woff2") format("woff2"); */
   font-weight: 800;
   font-style: normal;
   font-display: swap;
@@ -69,17 +47,14 @@
   --border: rgba(255, 255, 255, 0.12);
 }
 
-html {
+html,
+body {
   background-color: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
+  overflow-x: clip;
+  max-width: 100vw;
   scroll-behavior: auto;
-}
-
-body {
-  overflow-x: hidden;
-  background-color: var(--bg);
-  color: var(--fg);
 }
 
 /* Architectural subtle grid */
@@ -120,10 +95,6 @@ body {
 /* 3D Perspective utilities for interactive folders */
 .perspective-1200 {
   perspective: 1200px;
-}
-
-.preserve-3d {
-  transform-style: preserve-3d;
 }
 
 /* Custom sleek scrollbar */

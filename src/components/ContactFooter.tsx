@@ -1,5 +1,7 @@
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export function ContactFooter() {
   const phoneDisplay = '+229 01 90 43 37 92';
   const whatsappUrl = 'https://wa.me/2290190433792';
@@ -9,15 +11,18 @@ export function ContactFooter() {
   return (
     <footer
       id="contact"
-      className="relative overflow-hidden border-t border-white/10 bg-[#050505] px-5 pt-24 pb-12 text-white md:px-10 md:pt-32"
+      className="relative overflow-x-clip border-t border-white/10 bg-[#050505] px-5 pt-24 pb-12 text-white md:px-10 md:pt-32"
     >
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col justify-between gap-10 border-b border-white/12 pb-16 lg:flex-row lg:items-end">
-          <div>
+          <div className="min-w-0 max-w-full">
             <p className="mb-4 font-mono text-xs uppercase tracking-[0.22em] text-white/70">
               Vous cherchez un Graphiste Designer ?
             </p>
-            <h2 className="font-display text-5xl leading-[0.95] font-extrabold tracking-[-0.04em] sm:text-7xl md:text-8xl">
+            <h2
+              style={{ fontSize: 'clamp(2.15rem, 8.2vw, 5.75rem)' }}
+              className="max-w-full font-display leading-[0.96] font-extrabold tracking-[-0.04em] break-words"
+            >
               CRÉONS
               <br />
               ENSEMBLE.
@@ -51,7 +56,7 @@ export function ContactFooter() {
         {/* Bottom Copyright + Phone + Real Social Links */}
         <div className="mt-8 flex flex-col items-start justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.15em] text-white/70 md:flex-row md:items-center">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span>© {new Date().getFullYear()} NANI. — IDENTITÉ VISUELLE, PRINT, DIGITAL &amp; MOTION</span>
+            <span>© {CURRENT_YEAR} NANI. — IDENTITÉ VISUELLE, PRINT, DIGITAL &amp; MOTION</span>
             <span className="hidden text-white/35 sm:inline">·</span>
             <a
               href="tel:+2290190433792"

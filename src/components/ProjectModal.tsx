@@ -19,13 +19,9 @@ type ViewMode = 'carousel' | 'seamless' | 'grid';
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [viewMode, setViewMode] = useState<ViewMode>('carousel');
-
-  useEffect(() => {
-    if (!project) return;
-    setActiveIndex(0);
-    setViewMode(project.isSeamlessCarousel ? 'seamless' : 'carousel');
-  }, [project]);
+  const [viewMode, setViewMode] = useState<ViewMode>(
+    project?.isSeamlessCarousel ? 'seamless' : 'carousel'
+  );
 
   useEffect(() => {
     if (!project) return;

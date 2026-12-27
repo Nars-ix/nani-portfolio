@@ -4,45 +4,6 @@ import { FloatingSoftware3D } from './FloatingSoftware3D';
 
 const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
 
-const MOBILE_LIQUID_BADGES = [
-  {
-    code: 'Ps',
-    posClass: 'top-24 left-4',
-    accent: '#31A8FF',
-    bg: 'rgba(0, 36, 64, 0.42)',
-    glow: 'rgba(49, 168, 255, 0.38)',
-    rotate: -10,
-    delay: 0,
-  },
-  {
-    code: 'Ai',
-    posClass: 'top-24 right-4',
-    accent: '#FF9A00',
-    bg: 'rgba(61, 7, 0, 0.42)',
-    glow: 'rgba(255, 154, 0, 0.38)',
-    rotate: 9,
-    delay: 0.4,
-  },
-  {
-    code: 'Ae',
-    posClass: 'bottom-20 left-5',
-    accent: '#9999FF',
-    bg: 'rgba(0, 0, 107, 0.44)',
-    glow: 'rgba(153, 153, 255, 0.38)',
-    rotate: 8,
-    delay: 0.8,
-  },
-  {
-    code: 'Pr',
-    posClass: 'bottom-20 right-5',
-    accent: '#EA77FF',
-    bg: 'rgba(24, 0, 84, 0.44)',
-    glow: 'rgba(234, 119, 255, 0.38)',
-    rotate: -8,
-    delay: 1.2,
-  },
-];
-
 export function HeroSection() {
   return (
     <section
@@ -58,58 +19,20 @@ export function HeroSection() {
         }}
       />
 
-      {/* Desktop: Real 3D WebGL Floating Adobe Suite Icons (Ps, Ai, Ae, Pr) */}
-      <div className="hidden md:block">
-        <FloatingSoftware3D key="adobe-3d-official-colors" />
-      </div>
+      {/* Real 3D Floating Adobe Suite Icons (Ps, Ai, Ae, Pr) on Desktop AND Mobile */}
+      <FloatingSoftware3D />
 
-      {/* Mobile: Liquid-Glass Blurred Floating Adobe Badges (Zero WebGL lag, 100% visible) */}
-      <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden md:hidden" aria-hidden="true">
-        {MOBILE_LIQUID_BADGES.map((badge) => (
-          <motion.div
-            key={badge.code}
-            animate={{
-              y: [0, -10, 0],
-              rotate: [badge.rotate, badge.rotate + 3, badge.rotate],
-            }}
-            transition={{
-              duration: 5.5,
-              repeat: Infinity,
-              ease: 'easeInOut',
-              delay: badge.delay,
-            }}
-            className={`absolute ${badge.posClass}`}
-          >
-            {/* Outer ambient liquid-glass glow */}
-            <div
-              className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-white/25 backdrop-blur-xl"
-              style={{
-                background: `linear-gradient(135deg, rgba(255,255,255,0.18) 0%, ${badge.bg} 55%, rgba(255,255,255,0.06) 100%)`,
-                boxShadow: `0 12px 32px ${badge.glow}, inset 0 1px 1px rgba(255,255,255,0.45), inset 0 -1px 6px rgba(0,0,0,0.4)`,
-                filter: 'blur(0.7px)',
-              }}
-            >
-              {/* Liquid glass specular highlight */}
-              <div
-                className="pointer-events-none absolute inset-x-1.5 top-1 h-4 rounded-full opacity-45"
-                style={{
-                  background:
-                    'linear-gradient(180deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 100%)',
-                }}
-              />
-              <span
-                className="font-display text-2xl font-extrabold tracking-tight"
-                style={{
-                  color: badge.accent,
-                  textShadow: `0 0 16px ${badge.glow}`,
-                }}
-              >
-                {badge.code}
-              </span>
-            </div>
-          </motion.div>
-        ))}
-      </div>
+      {/* Mobile Full-Background Frosted Liquid-Glass Veil over the moving 3D logos */}
+      <div
+        className="pointer-events-none absolute inset-0 z-[15] md:hidden"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(8,8,8,0.18) 0%, rgba(16,16,18,0.34) 50%, rgba(8,8,8,0.22) 100%)',
+          backdropFilter: 'blur(7px) saturate(145%)',
+          WebkitBackdropFilter: 'blur(7px) saturate(145%)',
+        }}
+        aria-hidden="true"
+      />
 
       {/* Center Kinetic Brand Logo & Typography */}
       <div className="relative z-20 mx-auto my-auto flex w-full max-w-5xl flex-col items-center py-8 text-center">
@@ -117,9 +40,9 @@ export function HeroSection() {
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.08, ease: EASE_EDITORIAL }}
-          className="mb-6 inline-flex items-center rounded-full border border-white/15 bg-black/65 px-4 py-1.5 backdrop-blur-md"
+          className="mb-6 inline-flex max-w-full items-center rounded-full border border-white/20 bg-black/55 px-4 py-1.5 backdrop-blur-md"
         >
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/85 sm:text-[11px] sm:tracking-[0.2em]">
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/90 sm:text-[11px] sm:tracking-[0.2em]">
             Graphiste Designer · Motion Designer · Directeur Artistique
           </span>
         </motion.div>
@@ -135,17 +58,17 @@ export function HeroSection() {
             <img
               src="/brand/nani-logo-dark.png"
               alt="Nani."
-              className="h-20 w-auto object-contain drop-shadow-[0_12px_40px_rgba(0,0,0,0.85)] sm:h-28 md:h-32"
+              className="h-20 w-auto max-w-[82vw] object-contain drop-shadow-[0_12px_40px_rgba(0,0,0,0.85)] sm:h-28 md:h-32"
             />
           </motion.div>
         </div>
 
-        <div className="mt-5 overflow-hidden">
+        <div className="mt-5 overflow-hidden px-1">
           <motion.p
             initial={{ y: '100%', opacity: 0 }}
             animate={{ y: '0%', opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.28, ease: EASE_EDITORIAL }}
-            className="max-w-2xl text-base leading-relaxed font-light text-white/80 sm:text-lg md:text-xl"
+            className="max-w-2xl text-base leading-relaxed font-light text-white/85 sm:text-lg md:text-xl"
           >
             <span className="font-medium text-white">Je transforme vos idées en design.</span>{' '}
             Affiches percutantes, carrousels narratifs, logos et motion design pensés pour marquer
@@ -170,7 +93,7 @@ export function HeroSection() {
 
           <a
             href="#motion"
-            className="group inline-flex items-center gap-3 whitespace-nowrap rounded-full border border-white/25 bg-black/65 px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-white backdrop-blur-md transition-all hover:border-white hover:bg-white/10"
+            className="group inline-flex items-center gap-3 whitespace-nowrap rounded-full border border-white/30 bg-black/55 px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-white backdrop-blur-md transition-all hover:border-white hover:bg-white/10"
           >
             <Play className="h-3.5 w-3.5 fill-white transition-transform duration-300 group-hover:scale-110" />
             <span>Voir les vidéos</span>

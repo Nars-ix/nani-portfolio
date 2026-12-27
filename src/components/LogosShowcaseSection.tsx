@@ -19,17 +19,20 @@ export function LogosShowcaseSection({ logos }: LogosShowcaseSectionProps) {
   return (
     <section
       id="logos"
-      className="relative border-t border-white/10 bg-[#0A0A0A] px-5 py-24 text-white md:px-10 md:py-32"
+      className="relative overflow-x-clip border-t border-white/10 bg-[#0A0A0A] px-5 py-24 text-white md:px-10 md:py-32"
     >
       <div className="mx-auto max-w-7xl">
         {/* Section Header + Interactive Dark/Light Background Inspector */}
         <div className="mb-14 flex flex-col justify-between gap-8 border-b border-white/12 pb-8 lg:flex-row lg:items-end">
-          <div>
-            <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-white/50">
+          <div className="min-w-0">
+            <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-white/70">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Identités de Marque</span>
             </div>
-            <h2 className="font-display text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl md:text-6xl">
+            <h2
+              style={{ fontSize: 'clamp(1.85rem, 6.2vw, 3.75rem)' }}
+              className="font-display leading-[1.04] font-extrabold tracking-[-0.03em] break-words"
+            >
               LOGOS &amp; SIGNATURES
             </h2>
           </div>
