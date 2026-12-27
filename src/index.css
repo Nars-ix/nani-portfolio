@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+/* 
+ * UNIGEO FONT SETUP
+ * Place your Unigeo font files (.woff2 or .ttf) into public/fonts/
+ * and the entire portfolio will automatically render in Unigeo.
+ * Until then, Space Grotesk & Syne provide a sharp geometric fallback.
+ */
+@font-face {
+  font-family: "Unigeo";
+  src:
+    local("Unigeo64"),
+    local("Unigeo 64"),
+    local("Unigeo"),
+    url("/fonts/Unigeo64-Regular.woff2") format("woff2"),
+    url("/fonts/Unigeo64-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Unigeo";
+  src:
+    local("Unigeo64 Medium"),
+    local("Unigeo Medium"),
+    url("/fonts/Unigeo64-Medium.woff2") format("woff2"),
+    url("/fonts/Unigeo64-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Unigeo";
+  src:
+    local("Unigeo64 Bold"),
+    local("Unigeo Bold"),
+    url("/fonts/Unigeo64-Bold.woff2") format("woff2"),
+    url("/fonts/Unigeo64-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Unigeo";
+  src:
+    local("Unigeo64 Extrabold"),
+    local("Unigeo Extrabold"),
+    url("/fonts/Unigeo64-Extrabold.woff2") format("woff2"),
+    url("/fonts/Unigeo64-Extrabold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-display: "Unigeo", "Syne", "Space Grotesk", sans-serif;
+  --font-sans: "Unigeo", "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #080808;
+  --fg: #f5f5f5;
+  --muted: #8a8a8a;
+  --border: rgba(255, 255, 255, 0.12);
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  scroll-behavior: auto;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+/* Architectural subtle grid */
+.studio-grid {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+.studio-grid-light {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* 3D Perspective utilities for interactive folders */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+::-webkit-scrollbar-thumb {
+  background: #2e2e2e;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ffffff;
+}
