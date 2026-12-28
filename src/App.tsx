@@ -103,7 +103,7 @@ export function App() {
           onOpenProject={setSelectedProject}
         />
         <LogosShowcaseSection logos={logos} />
-        <CaseStudiesProofSection />
+        <CaseStudiesProofSection logos={logos} />
         <AboutSection />
         <ExpertiseSection />
       </main>

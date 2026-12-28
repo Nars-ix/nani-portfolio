@@ -1,8 +1,13 @@
 import { motion } from 'framer-motion';
 import { CheckCircle2, Quote } from 'lucide-react';
 import { CLIENT_BRANDS } from '../data/clients';
+import type { LogoShowcaseItem } from '../types/portfolio';
 import { ClientLogoMark } from './ClientLogoMark';
 import LogoCloudSwap, { type LogoEntry } from './ui/logo-clouds';
+
+interface CaseStudiesProofSectionProps {
+  logos: LogoShowcaseItem[];
+}
 
 const METHOD_STEPS = [
   {
@@ -74,11 +79,18 @@ const TESTIMONIALS = [
   },
 ];
 
-export function CaseStudiesProofSection() {
-  const cloudLogos: LogoEntry[] = CLIENT_BRANDS.map((brand) => ({
-    id: brand.id,
-    name: brand.name,
-    icon: <ClientLogoMark brand={brand} className="h-8 w-8" />,
+export function CaseStudiesProofSection({ logos }: CaseStudiesProofSectionProps) {
+  // Use the real uploaded logos without names in LogoCloudSwap
+  const cloudLogos: LogoEntry[] = logos.map((logo, idx) => ({
+    id: logo.id,
+    icon: (
+      <img
+        src={logo.imageUrl}
+        alt={`Identité ${String(idx + 1).padStart(2, '0')}`}
+        loading="lazy"
+        className="max-h-10 max-w-full object-contain sm:max-h-12"
+      />
+    ),
   }));
 
   return (
@@ -87,13 +99,13 @@ export function CaseStudiesProofSection() {
       className="relative overflow-x-clip border-t border-white/10 bg-[#080808] px-5 py-24 text-white md:px-10 md:py-32"
     >
       <div className="mx-auto max-w-7xl">
-        {/* 21st.dev Animated Logo Cloud Swap */}
+        {/* 21st.dev Animated Logo Cloud Swap (Real Logos, No Names) */}
         <div className="mb-20 border-b border-white/12 pb-16">
           <LogoCloudSwap
             logos={cloudLogos}
             eyebrow="Collaborations"
             title="Ils m’ont fait confiance"
-            subtitle="Marques, studios, académies et startups accompagnés sur leurs affiches, campagnes et vidéos."
+            subtitle="Marques, structures, événements et entreprises accompagnés sur leurs identités, campagnes et vidéos."
           />
         </div>
 
@@ -119,7 +131,7 @@ export function CaseStudiesProofSection() {
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="overflow-hidden rounded-[2rem] border border-white/15 bg-[#0F0F0F]"
         >
@@ -188,7 +200,7 @@ export function CaseStudiesProofSection() {
                 key={t.author}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.55, delay: idx * 0.08 }}
                 className="flex flex-col justify-between rounded-3xl border border-white/12 bg-[#0D0D0D] p-6"
               >

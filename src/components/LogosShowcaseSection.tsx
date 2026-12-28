@@ -8,10 +8,10 @@ interface LogosShowcaseSectionProps {
 }
 
 export function LogosShowcaseSection({ logos }: LogosShowcaseSectionProps) {
-  const [surfaceMode, setSurfaceMode] = useState<'dark' | 'light'>('dark');
+  // Default to crisp white specimen canvas so every logo's authentic colors pop immediately
+  const [surfaceMode, setSurfaceMode] = useState<'dark' | 'light'>('light');
   const [selectedLogo, setSelectedLogo] = useState<LogoShowcaseItem | null>(null);
 
-  // Hide the Logos section until at least 2 client logos are published
   if (logos.length < 2) return null;
 
   const isLightSurface = surfaceMode === 'light';
@@ -38,106 +38,100 @@ export function LogosShowcaseSection({ logos }: LogosShowcaseSectionProps) {
           </div>
 
           <div className="flex flex-col items-start gap-4 lg:items-end">
-            <p className="max-w-md text-sm leading-relaxed text-white/60 lg:text-right">
-              Testez le contraste de chaque identité sur fond noir ou blanc comme dans un studio de
-              direction artistique.
+            <p className="max-w-md text-sm leading-relaxed text-white/75 lg:text-right">
+              Sélection de logotypes créés sur mesure. Basculez entre fond blanc et fond noir pour
+              apprécier l&apos;équilibre et le contraste de chaque marque.
             </p>
 
             {/* Interactive Surface Switcher */}
             <div className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.04] p-1">
               <button
                 type="button"
-                onClick={() => setSurfaceMode('dark')}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
-                  surfaceMode === 'dark'
-                    ? 'bg-white text-black font-semibold'
-                    : 'text-white/65 hover:text-white'
-                }`}
-              >
-                <Moon className="h-3.5 w-3.5" />
-                <span>Fond Noir</span>
-              </button>
-              <button
-                type="button"
                 onClick={() => setSurfaceMode('light')}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
                   surfaceMode === 'light'
                     ? 'bg-white text-black font-semibold'
-                    : 'text-white/65 hover:text-white'
+                    : 'text-white/70 hover:text-white'
                 }`}
               >
                 <Sun className="h-3.5 w-3.5" />
                 <span>Fond Blanc</span>
               </button>
+              <button
+                type="button"
+                onClick={() => setSurfaceMode('dark')}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
+                  surfaceMode === 'dark'
+                    ? 'bg-white text-black font-semibold'
+                    : 'text-white/70 hover:text-white'
+                }`}
+              >
+                <Moon className="h-3.5 w-3.5" />
+                <span>Fond Noir</span>
+              </button>
             </div>
           </div>
         </div>
 
-        {/* Architectural Specimen Grid */}
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Pure Visual Specimen Grid (No brand names shown, per client request) */}
+        <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
           {logos.map((logo, idx) => {
             const displaySrc =
               isLightSurface && logo.imageUrlLight ? logo.imageUrlLight : logo.imageUrl;
+            const indexLabel = String(idx + 1).padStart(2, '0');
 
             return (
               <motion.article
                 key={logo.id}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.6, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.55, delay: (idx % 4) * 0.05, ease: [0.22, 1, 0.36, 1] }}
                 onClick={() => setSelectedLogo(logo)}
-                className="group relative flex cursor-pointer flex-col overflow-hidden rounded-3xl border border-white/12 bg-[#111111] transition-all duration-500 hover:-translate-y-1.5 hover:border-white/30"
+                className={`group relative flex cursor-pointer items-center justify-center overflow-hidden rounded-3xl border transition-all duration-500 hover:-translate-y-1.5 ${
+                  isLightSurface
+                    ? 'border-black/10 bg-[#FAFAFA] studio-grid-light hover:border-black/30 hover:shadow-[0_20px_50px_rgba(255,255,255,0.1)]'
+                    : 'border-white/12 bg-[#0C0C0C] studio-grid hover:border-white/35 hover:shadow-[0_20px_50px_rgba(0,0,0,0.6)]'
+                }`}
               >
-                {/* Logo Specimen Stage */}
-                <div
-                  className={`relative flex aspect-[16/11] w-full items-center justify-center p-10 transition-colors duration-500 ${
-                    isLightSurface ? 'bg-[#F8F8F8] studio-grid-light' : 'bg-[#080808] studio-grid'
-                  }`}
-                >
+                <div className="relative flex aspect-[4/3] w-full items-center justify-center p-7 sm:p-9">
                   {/* Subtle Corner Registration Marks */}
                   <span
-                    className={`pointer-events-none absolute top-4 left-4 h-3 w-3 border-t border-l ${
-                      isLightSurface ? 'border-black/25' : 'border-white/25'
+                    className={`pointer-events-none absolute top-3.5 left-3.5 h-2.5 w-2.5 border-t border-l ${
+                      isLightSurface ? 'border-black/20' : 'border-white/25'
                     }`}
                   />
                   <span
-                    className={`pointer-events-none absolute top-4 right-4 h-3 w-3 border-t border-r ${
-                      isLightSurface ? 'border-black/25' : 'border-white/25'
+                    className={`pointer-events-none absolute top-3.5 right-3.5 h-2.5 w-2.5 border-t border-r ${
+                      isLightSurface ? 'border-black/20' : 'border-white/25'
                     }`}
                   />
                   <span
-                    className={`pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l ${
-                      isLightSurface ? 'border-black/25' : 'border-white/25'
+                    className={`pointer-events-none absolute bottom-3.5 left-3.5 h-2.5 w-2.5 border-b border-l ${
+                      isLightSurface ? 'border-black/20' : 'border-white/25'
                     }`}
                   />
                   <span
-                    className={`pointer-events-none absolute bottom-4 right-4 h-3 w-3 border-b border-r ${
-                      isLightSurface ? 'border-black/25' : 'border-white/25'
+                    className={`pointer-events-none absolute bottom-3.5 right-3.5 h-2.5 w-2.5 border-b border-r ${
+                      isLightSurface ? 'border-black/20' : 'border-white/25'
                     }`}
                   />
+
+                  {/* Minimalist Index Badge Only */}
+                  <span
+                    className={`pointer-events-none absolute top-3.5 right-5 font-mono text-[10px] tracking-[0.16em] ${
+                      isLightSurface ? 'text-black/35' : 'text-white/40'
+                    }`}
+                  >
+                    {indexLabel}
+                  </span>
 
                   <img
                     src={displaySrc}
-                    alt={logo.name}
+                    alt={`Création logo ${indexLabel}`}
                     loading="lazy"
-                    className="max-h-28 max-w-[78%] object-contain transition-transform duration-500 group-hover:scale-105"
+                    className="max-h-24 max-w-[82%] object-contain transition-transform duration-500 group-hover:scale-108 sm:max-h-28"
                   />
-                </div>
-
-                {/* Metadata Footer */}
-                <div className="flex items-center justify-between gap-4 border-t border-white/10 px-6 py-4">
-                  <div>
-                    <h3 className="font-display text-lg font-bold tracking-tight text-white">
-                      {logo.name}
-                    </h3>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">
-                      {logo.sector || logo.client}
-                    </p>
-                  </div>
-                  <span className="rounded-full border border-white/15 px-3 py-1 font-mono text-[10px] text-white/70">
-                    {logo.year}
-                  </span>
                 </div>
               </motion.article>
             );
@@ -145,7 +139,7 @@ export function LogosShowcaseSection({ logos }: LogosShowcaseSectionProps) {
         </div>
       </div>
 
-      {/* Logo Zoom Specimen Modal */}
+      {/* Logo Zoom Specimen Modal (No names, with surface toggle) */}
       <AnimatePresence>
         {selectedLogo && (
           <motion.div
@@ -160,20 +154,30 @@ export function LogosShowcaseSection({ logos }: LogosShowcaseSectionProps) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 16 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl overflow-hidden rounded-3xl border border-white/15 bg-[#0D0D0D] text-white shadow-2xl"
+              className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-white/15 bg-[#0D0D0D] text-white shadow-2xl"
             >
-              <button
-                type="button"
-                onClick={() => setSelectedLogo(null)}
-                aria-label="Fermer"
-                className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white hover:bg-white hover:text-black"
-              >
-                <X className="h-4 w-4" />
-              </button>
+              <div className="absolute top-4 right-4 z-10 flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSurfaceMode((m) => (m === 'light' ? 'dark' : 'light'))}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-white backdrop-blur-md hover:bg-white hover:text-black"
+                >
+                  {isLightSurface ? <Moon className="h-3 w-3" /> : <Sun className="h-3 w-3" />}
+                  <span>{isLightSurface ? 'Fond Noir' : 'Fond Blanc'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedLogo(null)}
+                  aria-label="Fermer"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/75 text-white hover:bg-white hover:text-black"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
 
               <div
-                className={`flex aspect-[16/9] w-full items-center justify-center p-12 ${
-                  isLightSurface ? 'bg-[#F8F8F8]' : 'bg-[#070707]'
+                className={`flex aspect-[16/10] w-full items-center justify-center p-12 transition-colors duration-300 ${
+                  isLightSurface ? 'bg-[#FAFAFA] studio-grid-light' : 'bg-[#080808] studio-grid'
                 }`}
               >
                 <img
@@ -182,23 +186,9 @@ export function LogosShowcaseSection({ logos }: LogosShowcaseSectionProps) {
                       ? selectedLogo.imageUrlLight
                       : selectedLogo.imageUrl
                   }
-                  alt={selectedLogo.name}
-                  className="max-h-48 max-w-[80%] object-contain"
+                  alt="Aperçu logotype"
+                  className="max-h-56 max-w-[82%] object-contain"
                 />
-              </div>
-
-              <div className="border-t border-white/10 p-6 sm:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-display text-2xl font-bold">{selectedLogo.name}</h3>
-                  <span className="font-mono text-xs uppercase tracking-widest text-white/50">
-                    {selectedLogo.client} · {selectedLogo.year}
-                  </span>
-                </div>
-                {selectedLogo.description && (
-                  <p className="mt-3 text-sm leading-relaxed text-white/65">
-                    {selectedLogo.description}
-                  </p>
-                )}
               </div>
             </motion.div>
           </motion.div>

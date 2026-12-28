@@ -3,20 +3,21 @@ import { PORTFOLIO_PROJECTS } from '../data/projects';
 import { supabase } from '../lib/supabase';
 import type { LogoShowcaseItem, ProjectFolder } from '../types/portfolio';
 
-const DEFAULT_LOGOS: LogoShowcaseItem[] = [
-  {
-    id: 'nani-default',
-    name: 'Nani.',
-    client: 'Nani Studio',
-    sector: 'Direction Artistique & Design',
-    year: '2026',
-    imageUrl: '/brand/nani-logo-dark.png',
-    imageUrlLight: '/brand/nani-logo-light.png',
-    defaultBg: 'dark',
-    description:
-      'Identité personnelle de Nani : typographie géométrique audacieuse associée à un losange rouge dynamique.',
-  },
-];
+const DEFAULT_LOGOS: LogoShowcaseItem[] = Array.from({ length: 12 }, (_, idx) => {
+  const num = String(idx + 1).padStart(2, '0');
+  return {
+    id: `logo-${num}`,
+    name: num,
+    client: '',
+    sector: '',
+    year: '2025',
+    imageUrl: `/logos/logo-${num}-dark.png`,
+    imageUrlLight: `/logos/logo-${num}-light.png`,
+    defaultBg: 'light' as const,
+    description: '',
+    sortOrder: idx + 1,
+  };
+});
 
 interface DbProjectItem {
   id: string;

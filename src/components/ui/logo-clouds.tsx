@@ -38,7 +38,7 @@ function LogoItem({
 }) {
   return (
     <motion.div
-      aria-label={logo.name ?? 'Logo'}
+      aria-label={logo.name ?? `Identité ${index + 1}`}
       animate={
         isWaving
           ? {
@@ -92,9 +92,9 @@ function LogoItem({
         filter: 'blur(0px)',
         transition: { type: 'spring', stiffness: 340, damping: 24 },
       }}
-      className="group flex w-28 shrink-0 cursor-default flex-col items-center gap-2.5 sm:w-36"
+      className="group flex shrink-0 cursor-default flex-col items-center gap-2"
     >
-      <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/12 bg-white/[0.04] text-white/90 transition-colors duration-300 group-hover:border-white/35 group-hover:bg-white/[0.08] group-hover:text-white sm:h-14 sm:w-14">
+      <span className="flex h-16 w-28 items-center justify-center rounded-2xl border border-white/12 bg-white/[0.04] px-4 py-3 transition-colors duration-300 group-hover:border-white/35 group-hover:bg-white/[0.08] sm:h-20 sm:w-36">
         {logo.icon}
       </span>
       {logo.name && (
@@ -111,8 +111,8 @@ export default function LogoCloudSwap({
   eyebrow,
   title = 'Ils m’ont fait confiance',
   subtitle,
-  interval = 4200,
-  stagger = 0.11,
+  interval = 4400,
+  stagger = 0.08,
   className,
 }: LogoCloudSwapProps) {
   const containerRef = React.useRef<HTMLDivElement>(null);
@@ -147,9 +147,9 @@ export default function LogoCloudSwap({
         )}
       </div>
 
-      {/* Single responsive container (prevents duplicate animation callbacks) */}
-      <div className="mx-auto mt-10 max-w-5xl sm:mt-12">
-        <div className="grid grid-cols-2 place-items-center gap-x-4 gap-y-7 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-8 md:gap-10">
+      {/* Single responsive grid for all logos */}
+      <div className="mx-auto mt-10 max-w-6xl sm:mt-12">
+        <div className="grid grid-cols-2 place-items-center gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
           {logos.map((logo, i) => (
             <LogoItem
               key={logo.id ?? i}
